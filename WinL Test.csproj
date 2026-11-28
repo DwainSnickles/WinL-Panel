@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>WinL</RootNamespace>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WinForms.Designer.SDK" Version="1.13.0-preview.2.24575.3" />
+  </ItemGroup>
+
+  <!-- Visual Studio's sample resource template, left beside the image partial classes. Their
+       manifest names resolve to WinL.ImagePanel (the partial class name), which collide with
+       ImagePanel.resx and fail the build, so they stay out of the build. VS recreates them
+       whenever a partial-class file is opened in the designer, so keep them excluded here. -->
+  <ItemGroup>
+    <EmbeddedResource Remove="ImagePanel.Imaging.resx" />
+    <EmbeddedResource Remove="ImagePanel.Workspace.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!-- The out-of-process WinForms designer loads <Assembly>.Design.dll from the app's
+       output directory. RibbonLib's build already produces it next to RibbonLib.dll;
+       copy it across so the ribbon gets its designer on the design surface. -->
+</Project>
