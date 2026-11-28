@@ -84,7 +84,7 @@ namespace WinL
             MinimumSize = new Size(560, 420);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "WinL";
+            Text = "OMG what the \"L\"";
             imagePanel1.ResumeLayout(false);
             ResumeLayout(false);
         }
